@@ -1,0 +1,267 @@
+// ==== EDIT ME: your details (used on every page) ====
+const SITE = {
+  name: "Tarun Thakur",
+  initials: "TT",
+  role: "Frontend Architect · AI Product Engineer",
+  // Your email is never written into the HTML. It's put together only when someone clicks "Copy email".
+  emailParts: ["tarun.thakur.tech", "gmail.com"],
+  // Paste your Web3Forms access key here (https://web3forms.com). It is safe to keep in the page.
+  web3formsKey: "YOUR_WEB3FORMS_ACCESS_KEY",
+  socials: [
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/tarunthakur" },
+    { label: "Resume", href: "/assets/Tarun-Thakur-Resume.pdf" },
+  ],
+  cases: [
+    { href: "/cases/case01/", title: "Internal AI assistant", kind: "AI product" },
+    { href: "/cases/case02/", title: "Design collaboration platform", kind: "Internal platform" },
+    { href: "/cases/case03/", title: "3D design productivity platform", kind: "3D on the web" },
+    { href: "/cases/case04/", title: "PHP to Next.js migration", kind: "Modernisation" },
+    { href: "/cases/case05/", title: "Leading a frontend team", kind: "Leadership" },
+  ],
+  projects: [
+    { href: "/projects/nexium/", title: "NEXIUM", kind: "AI learning" },
+    { href: "/projects/3d-characters/", title: "3D Characters", kind: "3D" },
+    { href: "/projects/milo-and-moss/", title: "Milo & Moss", kind: "E-commerce" },
+    { href: "/projects/musicverse/", title: "MusicVerse", kind: "Music" },
+    { href: "/projects/spacematch/", title: "SpaceMatch", kind: "Interiors" },
+    { href: "/projects/waypost/", title: "Waypost", kind: "3D story" },
+  ],
+};
+window.SITE = SITE;
+
+// ---------- icons (LinkedIn is the official "in" logo) ----------
+const ICON = {
+  linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>',
+  download: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>',
+  file: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7M8.5 17h5"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg>',
+  ext: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+};
+window.ICON = ICON;
+const socialIcon = (s) => (s.label === "LinkedIn" ? ICON.linkedin : s.label === "Resume" ? ICON.download : "");
+
+(function () {
+  const body = document.body;
+  const here = location.pathname.replace(/index\.html$/, "");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cur = (href) => (href === here || (href === "/#work" && here.startsWith("/cases/")) || (href === "/#projects" && here.startsWith("/projects/")) ? ' aria-current="page"' : "");
+
+  // ---------- header ----------
+  const header = document.createElement("header");
+  header.className = "site-header";
+  const LOGO = `<svg viewBox="40 40 830 560" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="42" stroke-linejoin="round"><path d="M379,522 V255 A64,60 0 0 1 443,195 H480 A65,65 0 0 0 480,65 H131 A65,65 0 0 0 131,195 H268 V470 A105,105 0 0 0 373,575 H550 A95,95 0 0 0 645,480 V222"/><path d="M558,67 H782 A64,64 0 0 1 782,195 H625 A105,105 0 0 0 520,300 V522"/></g></svg>`;
+  header.innerHTML = `
+    <a class="brand" href="/" aria-label="${SITE.name}, home">${LOGO}</a>
+    <div class="nav-right">
+      <nav class="top-links" aria-label="Main">
+        <a href="/about/"${cur("/about/")}>About</a>
+        <a href="/#work"${cur("/#work")}>Work</a>
+        <a href="/#projects"${cur("/#projects")}>Projects</a>
+      </nav>
+      <a class="talk-link" href="/contact/"${cur("/contact/")}>Let's talk</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+    </div>`;
+  // favicon from the same logo
+  if (!document.querySelector("link[rel=icon]")) {
+    document.head.insertAdjacentHTML("beforeend", '<link rel="icon" href="/favicon.ico?v=7" sizes="48x48"><link rel="icon" href="/favicon.svg?v=7" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#f8f4ee">');
+  }
+  body.prepend(header);
+
+  const mainEl = document.querySelector("main");
+  if (mainEl) {
+    if (!mainEl.id) mainEl.id = "main";
+    const skip = document.createElement("a");
+    skip.className = "skip-link";
+    skip.href = "#" + mainEl.id;
+    skip.textContent = "Skip to content";
+    body.prepend(skip);
+  }
+
+  // ---------- menu ----------
+  const menu = document.createElement("nav");
+  menu.className = "menu"; menu.id = "menu"; menu.setAttribute("aria-label", "Site menu");
+  menu.innerHTML = `
+    <ol>
+      <li><a href="/"${cur("/")}>Home</a></li>
+      <li><a href="/about/"${cur("/about/")}>About</a></li>
+      <li><a href="/#work">Work</a></li>
+      <li><a href="/#projects">Projects</a></li>
+      <li><a href="/contact/"${cur("/contact/")}>Contact</a></li>
+    </ol>
+    <div>
+      <h4>// case studies</h4>
+      <ul class="sub">${SITE.cases.map((c) => `<li><a href="${c.href}"${cur(c.href)}>${c.title} <span>${c.kind}</span></a></li>`).join("")}</ul>
+      <h4>// live projects</h4>
+      <ul class="sub">${SITE.projects.map((c) => `<li><a href="${c.href}"${cur(c.href)}>${c.title} <span>${c.kind}</span></a></li>`).join("")}</ul>
+    </div>
+    <div class="menu-foot">${SITE.socials.map((s) => `<a class="ico-link" href="${s.href}"${s.href.startsWith("http") ? ' target="_blank" rel="noopener"' : " download"}>${socialIcon(s)}${s.label}</a>`).join("")}<a href="/contact/">Say hello →</a></div>`;
+  body.prepend(menu);
+  menu.inert = true;
+
+  const btn = header.querySelector("#menuBtn");
+  let lenis = null;
+  const setMenu = (open) => {
+    menu.classList.toggle("open", open); menu.inert = !open;
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    body.classList.toggle("menu-open", open);
+    body.classList.toggle("locked", open || !!document.querySelector(".loader:not(.gone)"));
+    if (!open && body.classList.contains("stage-mode")) body.classList.remove("locked");
+    if (lenis) open ? lenis.stop() : lenis.start();
+    header.classList.remove("hide");
+    if (open) setTimeout(() => menu.querySelector("a")?.focus(), 80);
+  };
+  btn.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); btn.focus(); } });
+
+  // hide header on scroll down, show on scroll up
+  let lastY = scrollY;
+  const onScroll = () => {
+    const y = scrollY;
+    if (!body.classList.contains("menu-open")) header.classList.toggle("hide", y > lastY + 2 && y > 240);
+    if (y < lastY - 2) header.classList.remove("hide");
+    lastY = y;
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+
+  // ---------- footer ----------
+  const f = document.createElement("footer");
+  f.className = "site-footer";
+  f.innerHTML = `<span>© ${new Date().getFullYear()} ${SITE.name} · built with craft &amp; chai</span>
+    <nav><a href="/about/">About</a><a href="/#work">Work</a><a href="/#projects">Projects</a><a href="/contact/">Contact</a>${SITE.socials.map((s) => `<a class="ico-link" href="${s.href}"${s.href.startsWith("http") ? ' target="_blank" rel="noopener"' : " download"}>${socialIcon(s)}${s.label}</a>`).join("")}</nav>`;
+  body.append(f);
+
+  // ---------- reading progress + back-to-top on subpages ----------
+  if (!body.classList.contains("stage-mode")) {
+    const prog = document.createElement("div");
+    prog.className = "read-progress";
+    prog.setAttribute("aria-hidden", "true");
+    body.append(prog);
+
+    const topBtn = document.createElement("button");
+    topBtn.type = "button";
+    topBtn.className = "to-top";
+    topBtn.setAttribute("aria-label", "Back to top");
+    topBtn.innerHTML = "↑";
+    body.append(topBtn);
+
+    const updateScrollUI = () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      const pct = Math.min(1, Math.max(0, scrollY / max));
+      prog.style.transform = `scaleX(${pct})`;
+      topBtn.classList.toggle("show", scrollY > 420);
+    };
+    addEventListener("scroll", updateScrollUI, { passive: true });
+    updateScrollUI();
+
+    topBtn.addEventListener("click", () => {
+      if (lenis) lenis.scrollTo(0, { duration: 1.1 });
+      else scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    });
+  }
+
+  // ---------- smooth scrolling (Lenis) ----------
+  if (!reduced && !body.classList.contains("stage-mode")) {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js";
+    s.onload = () => {
+      lenis = new window.Lenis({ duration: 1.15, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+      window.lenis = lenis;
+      const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+      requestAnimationFrame(raf);
+      if (body.classList.contains("locked")) lenis.stop();
+      if (location.hash) setTimeout(() => { const t = document.querySelector(location.hash); if (t) lenis.scrollTo(t, { immediate: true }); }, 60);
+    };
+    document.head.append(s);
+  }
+  // same-page anchor links scroll smoothly
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href*='#']"); if (!a) return;
+    const url = new URL(a.href, location.href);
+    if (url.pathname !== location.pathname || !url.hash) return;
+    if (window.stageGo) { if (window.stageGo(url.hash)) e.preventDefault(); return; }
+    const t = document.querySelector(url.hash); if (!t) return;
+    e.preventDefault(); history.replaceState(null, "", url.hash);
+    lenis ? lenis.scrollTo(t, { offset: 0, duration: 1.4 }) : t.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+  });
+  window.siteUnlock = () => { body.classList.remove("locked"); if (lenis) lenis.start(); };
+
+  // ---------- reveal on scroll ----------
+  document.querySelectorAll(".split-words").forEach((el) => {
+    let i = 0;
+    const walk = (node) => {
+      [...node.childNodes].forEach((n) => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.append(part); return; }
+            const w = document.createElement("span"); w.className = "w";
+            const inner = document.createElement("span"); inner.textContent = part; inner.style.setProperty("--i", i++);
+            w.append(inner); frag.append(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && !n.classList.contains("w")) {
+          // keep inline elements (tags, highlights) whole so their spacing survives
+          const w = document.createElement("span"); w.className = "w";
+          const inner = document.createElement("span"); inner.style.setProperty("--i", i++);
+          n.replaceWith(w); inner.append(n); w.append(inner);
+        }
+      });
+    };
+    walk(el);
+  });
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".reveal, .split-words").forEach((el) => {
+    if (el.getBoundingClientRect().top < innerHeight * 0.95 && !el.closest(".hero")) el.classList.add("in");
+    else io.observe(el);
+  });
+
+  document.querySelectorAll("[data-icon]").forEach((el) => { if (ICON[el.dataset.icon] && !el.querySelector("svg")) el.insertAdjacentHTML("afterbegin", ICON[el.dataset.icon]); });
+  document.querySelectorAll(".btn[data-copy-email]:not([data-icon])").forEach((el) => el.insertAdjacentHTML("afterbegin", ICON.mail));
+  document.querySelectorAll('.btn[download]:not([data-icon])').forEach((el) => el.insertAdjacentHTML("afterbegin", ICON.download));
+  // ---------- toast + copy email ----------
+  const toast = document.createElement("div"); toast.className = "toast"; toast.setAttribute("role", "status"); body.append(toast);
+  const showToast = (msg) => { toast.textContent = msg; toast.classList.add("show"); clearTimeout(showToast.t); showToast.t = setTimeout(() => toast.classList.remove("show"), 2200); };
+  document.querySelectorAll("[data-copy-email]").forEach((b) => b.addEventListener("click", async () => {
+    const email = SITE.emailParts.join("@");
+    try { await navigator.clipboard.writeText(email); showToast("Email copied: " + email); }
+    catch (e) { showToast(email); }
+  }));
+
+  // ---------- Web3Forms ----------
+  document.querySelectorAll("form[data-web3forms]").forEach((form) => {
+    const status = form.querySelector(".form-status");
+    const submit = form.querySelector("[type=submit]");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = Object.fromEntries(new FormData(form));
+      if (data.botcheck) return;
+      if (!SITE.web3formsKey || SITE.web3formsKey.startsWith("YOUR_")) {
+        const email = SITE.emailParts.join("@");
+        const subject = encodeURIComponent(`Portfolio: ${data.topic || "Hello"} from ${data.name || "Visitor"}`);
+        const bodyTxt = encodeURIComponent(`Hi Tarun,\n\n${data.message || ""}\n\n— ${data.name || ""} (${data.email || ""})`);
+        status.className = "form-status ok";
+        status.innerHTML = `Direct form isn't wired yet — <a href="mailto:${email}?subject=${subject}&body=${bodyTxt}" style="color:var(--accent);font-weight:600;text-decoration:underline">open in your email app →</a> or use Copy email.`;
+        return;
+      }
+      const label = submit.innerHTML; submit.disabled = true; submit.innerHTML = "Sending…"; status.className = "form-status"; status.textContent = "";
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ access_key: SITE.web3formsKey, subject: `Portfolio: ${data.topic || "New message"} from ${data.name}`, from_name: "Portfolio contact form", ...data }),
+        });
+        const json = await res.json();
+        if (json.success) { form.reset(); status.className = "form-status ok"; status.textContent = "Thanks! Your message is on its way. I'll reply soon."; }
+        else throw new Error(json.message || "Something went wrong");
+      } catch (err) {
+        status.className = "form-status err"; status.textContent = "Sorry, that didn't send. Please try again, or use Copy email.";
+      } finally { submit.disabled = false; submit.innerHTML = label; }
+    });
+  });
+})();

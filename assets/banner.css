@@ -1,0 +1,435 @@
+/* =========================================================
+   Interactive Character Banner (integrated from studio site)
+   ========================================================= */
+
+:root {
+  --banner-accent: var(--accent, #d6684d);
+  --banner-accent-2: var(--accent-2, #c2573d);
+  --banner-bg: #241d1a;
+  --banner-panel-w: min(460px, 92vw);
+}
+
+/* Header legibility over the dark studio video on Slide 0 */
+body:not(.not-first):not(.drawer-open):not(.menu-open) .site-header .brand {
+  color: var(--paper, #fcf9f4);
+  filter: drop-shadow(0 2px 10px rgba(36, 29, 26, 0.55));
+}
+
+body:not(.not-first):not(.drawer-open):not(.menu-open) .site-header .top-links a {
+  color: rgba(252, 249, 244, 0.92);
+  text-shadow: 0 2px 10px rgba(36, 29, 26, 0.65);
+}
+
+body:not(.not-first):not(.drawer-open):not(.menu-open) .site-header .talk-link {
+  color: #f0a084;
+  text-shadow: 0 2px 10px rgba(36, 29, 26, 0.65);
+}
+
+/* Welcome / Loading Overlay */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: rgba(214, 104, 77, 0.84);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  cursor: pointer;
+  pointer-events: all;
+  user-select: none;
+}
+
+.loading-badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(320px, 82vw);
+  height: min(320px, 82vw);
+}
+
+.loading-spinner {
+  width: 100%;
+  height: 100%;
+  animation: banner-spin 16s linear infinite;
+}
+
+.loading-center {
+  position: absolute;
+  text-align: center;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.loading-sub {
+  font-family: var(--body, "Outfit", sans-serif);
+  font-size: clamp(14px, 2vw, 16px);
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0 0 6px;
+}
+
+.loading-hey {
+  font-family: var(--display, "Outfit", sans-serif);
+  font-size: clamp(42px, 6vw, 54px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+@keyframes banner-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Full-Frame Studio Video Stage inside .room-slide */
+.slide.room-slide {
+  background: var(--banner-bg) !important;
+  overflow: hidden;
+}
+
+.banner-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--banner-bg);
+}
+
+.stage-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.stage-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  user-select: none;
+}
+
+.stage-video[data-idle-video] {
+  z-index: 1;
+}
+
+.stage-video[data-click-video] {
+  z-index: 2;
+}
+
+.stage-video.is-active {
+  opacity: 1;
+}
+
+/* Interactive Character Hotspot */
+.character-hotspot {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  transform: translate(-50%, -50%);
+  width: min(26vw, 340px);
+  height: min(56vh, 500px);
+  border-radius: 48% 48% 36% 36%;
+  cursor: pointer;
+  z-index: 5;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.character-hotspot.is-disabled {
+  pointer-events: none;
+  cursor: default;
+}
+
+.character-hotspot:focus-visible {
+  box-shadow: 0 0 0 3px var(--banner-accent);
+}
+
+/* Subtle bottom-left intro pill before clicking character */
+.banner-hint {
+  position: absolute;
+  left: var(--gutter, clamp(16px, 4vw, 48px));
+  bottom: clamp(20px, 4.5vh, 42px);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: rgba(36, 29, 26, 0.66);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(252, 249, 244, 0.16);
+  color: var(--paper, #fcf9f4);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease 0.4s, transform 0.6s ease 0.4s;
+}
+
+body.entered .banner-hint {
+  opacity: 1;
+  transform: none;
+}
+
+body.drawer-open .banner-hint,
+body.character-awake .banner-hint {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.banner-hint-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--banner-accent);
+  box-shadow: 0 0 0 4px rgba(214, 104, 77, 0.28);
+  flex-shrink: 0;
+}
+
+.banner-hint-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--body, "Outfit", sans-serif);
+}
+
+.banner-hint-text strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.banner-hint-text span {
+  font-size: 0.78rem;
+  color: rgba(252, 249, 244, 0.75);
+}
+
+.banner-hint-skip {
+  font-family: var(--body, "Outfit", sans-serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--paper, #fcf9f4);
+  background: rgba(252, 249, 244, 0.12);
+  border: 1px solid rgba(252, 249, 244, 0.18);
+  border-radius: 999px;
+  padding: 7px 14px;
+  text-decoration: none;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  white-space: nowrap;
+}
+
+.banner-hint-skip:hover {
+  background: var(--banner-accent);
+  border-color: var(--banner-accent);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Sleek "Hey!" Speech Pill Stalker */
+.stalker {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  margin-left: 18px;
+  margin-top: -76px;
+  pointer-events: none;
+}
+
+.stalker-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 30px;
+  border-radius: 28px 28px 28px 6px;
+  background: linear-gradient(135deg, var(--banner-accent) 0%, var(--banner-accent-2) 100%);
+  border: 2px solid rgba(252, 249, 244, 0.55);
+  color: #ffffff;
+  font-family: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", var(--display, "Outfit"), sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  transform: scale(0.7) translate(-8px, 8px);
+  transform-origin: bottom left;
+  transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow:
+    0 14px 32px rgba(214, 104, 77, 0.36),
+    0 4px 10px rgba(36, 29, 26, 0.18);
+}
+
+.stalker.is-visible .stalker-text {
+  opacity: 1;
+  transform: scale(1) translate(0, 0);
+}
+
+/* Slide-In Profile Drawer */
+.side-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 25;
+  width: var(--banner-panel-w);
+  height: 100dvh;
+  padding: 88px 40px 44px;
+  display: flex;
+  align-items: center;
+  background: rgba(252, 249, 244, 0.94);
+  color: var(--ink, #352c27);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: -20px 0 60px rgba(36, 29, 26, 0.18);
+  transform: translateX(100%);
+  will-change: transform;
+}
+
+.side-panel-content {
+  width: 100%;
+}
+
+.side-close {
+  position: absolute;
+  top: 82px;
+  right: 28px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(53, 44, 39, 0.14);
+  background: rgba(252, 249, 244, 0.8);
+  color: var(--ink, #352c27);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease, color 0.18s ease;
+}
+
+.side-close:hover {
+  background: var(--banner-accent);
+  border-color: var(--banner-accent);
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+.side-tagline {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--accent-soft, #f9e6dc);
+  color: var(--banner-accent-2);
+  font-family: var(--body, "Outfit", sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.side-title {
+  font-family: var(--display, "Outfit", sans-serif);
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin: 0 0 10px;
+  color: var(--ink, #352c27);
+}
+
+.side-subtitle {
+  font-family: var(--body, "Outfit", sans-serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-2, #6b5f57);
+  margin: 0 0 18px;
+}
+
+.side-bio {
+  font-family: var(--body, "Outfit", sans-serif);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-2, #6b5f57);
+  margin: 0 0 28px;
+}
+
+.side-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-banner-primary,
+.btn-banner-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-family: var(--body, "Outfit", sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  transition: transform 0.18s ease, opacity 0.18s ease, background 0.18s ease;
+}
+
+.btn-banner-primary {
+  background: var(--banner-accent);
+  color: #ffffff;
+}
+
+.btn-banner-primary:hover {
+  background: var(--banner-accent-2);
+}
+
+.btn-banner-secondary {
+  background: transparent;
+  color: var(--ink, #352c27);
+  border: 1px solid rgba(53, 44, 39, 0.2);
+  opacity: 0.85;
+}
+
+.btn-banner-primary:hover,
+.btn-banner-secondary:hover {
+  transform: translateY(-1px);
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .stalker {
+    display: none;
+  }
+
+  .banner-hint {
+    left: 14px;
+    right: 14px;
+    bottom: 18px;
+    justify-content: space-between;
+  }
+
+  .banner-hint-text span {
+    display: none;
+  }
+
+  .side-panel {
+    width: 100%;
+    padding: 84px 24px 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner {
+    animation: none;
+  }
+}

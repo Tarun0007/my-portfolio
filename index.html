@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarun Thakur — Frontend Architect &amp; AI Product Engineer</title>
+<meta name="description" content="Tarun Thakur — frontend architect and AI product engineer. React, Next.js, TypeScript and LLM-powered products.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=8">
+<link rel="stylesheet" href="/assets/banner.css?v=3">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="/assets/banner.js?v=3" defer></script>
+</head>
+<body class="locked stage-mode">
+
+<!-- Welcome / Loading Overlay -->
+<div class="loading-overlay" data-loading role="button" tabindex="0" aria-label="Dismiss welcome overlay">
+  <div class="loading-badge">
+    <svg viewBox="0 0 320 320" width="320" height="320" class="loading-spinner" aria-hidden="true">
+      <defs>
+        <path id="circlePath" d="M 160, 160 m -126, 0 a 126,126 0 1,1 252,0 a 126,126 0 1,1 -252,0" />
+      </defs>
+      <text fill="#ffffff" font-size="16" font-weight="600" letter-spacing="1.4">
+        <textPath href="#circlePath" textLength="776">
+          Welcome to my room. Click me! Welcome to my room. Click me! Welcome to my room. Click me!
+        </textPath>
+      </text>
+    </svg>
+    <div class="loading-center">
+      <p class="loading-sub">Don't be shy.<br>Feel free to say</p>
+      <p class="loading-hey">“Hey!”</p>
+    </div>
+  </div>
+</div>
+
+<main class="stage" id="stage">
+  <section class="slide room-slide active" data-label="Room" data-hash="room" aria-label="Tarun's studio">
+    <div class="banner-stage" data-stage>
+      <div class="stage-inner" data-stage-inner>
+        <video
+          class="stage-video is-active"
+          data-idle-video
+          src="/assets/video/idle.mp4"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="auto"
+        ></video>
+        <video
+          class="stage-video"
+          data-click-video
+          src="/assets/video/click.mp4"
+          muted
+          playsinline
+          preload="auto"
+        ></video>
+        <div
+          class="character-hotspot"
+          data-character-hotspot
+          role="button"
+          tabindex="0"
+          aria-label="Talk to Tarun to open profile"
+        ></div>
+      </div>
+
+      <div class="banner-hint" aria-hidden="false">
+        <span class="banner-hint-dot" aria-hidden="true"></span>
+        <div class="banner-hint-text">
+          <strong>Tarun Thakur · SDE-4 at HomeLane</strong>
+          <span>Click Tarun to say hi, or scroll to explore</span>
+        </div>
+        <a class="banner-hint-skip" href="#about-me">Explore →</a>
+      </div>
+    </div>
+
+    <!-- Sleek "Hey!" Speech Pill Stalker -->
+    <div class="stalker" data-stalker aria-hidden="true">
+      <span class="stalker-text">Hey!</span>
+    </div>
+
+    <!-- Slide-In Profile Drawer -->
+    <aside class="side-panel" data-side-panel aria-hidden="true">
+      <button type="button" class="side-close" data-close-drawer aria-label="Close profile drawer">×</button>
+      <div class="side-panel-content">
+        <span class="side-tagline">Tarun Thakur · SDE-4 at HomeLane</span>
+        <h1 class="side-title">I build the web apps and AI tools teams use every day</h1>
+        <p class="side-subtitle">Frontend Architect &amp; AI Product Engineer</p>
+        <p class="side-bio">
+          Eight years of React, Next.js and TypeScript, and lately a lot of LLMs inside internal tools.
+          Click below to explore my work, or head back to the desk.
+        </p>
+
+        <div class="side-actions">
+          <a href="#about-me" class="btn-banner-primary" data-banner-nav>Get to know me →</a>
+          <a href="#projects" class="btn-banner-secondary" data-banner-nav>See projects</a>
+          <button type="button" class="btn-banner-secondary" data-reset-btn>Back to desk</button>
+        </div>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<nav class="stage-nav" id="stageNav" aria-label="Sections"></nav>
+<div class="stage-count">
+  <div class="stage-arrows" role="group" aria-label="Slide navigation">
+    <button type="button" id="prevSlide" aria-label="Previous slide">↑</button>
+    <button type="button" id="nextSlide" aria-label="Next slide">↓</button>
+  </div>
+  <span><b id="cnt">01</b> / <span id="tot">15</span></span>
+  <span class="hint" aria-hidden="true"></span>
+</div>
+
+<script src="/assets/mocks.js?v=7"></script>
+<script>
+  // ==== EDIT ME: the sections after the room ====
+  const SLIDES = [
+    { hash: "about-me", label: "About", kicker: "about", title: "Frontend architect with 8+ years in React", word: "frontend architect · AI product engineer · ",
+      avatar: "/assets/avatar.webp", desc: "Building scalable web apps with React, Next.js and TypeScript, shipping AI products and leading the teams that make them.",
+      tags: ["React", "Next.js", "AI products"], actions: [["More about me", "/about/", "accent"], ["Download resume", "/assets/Tarun-Thakur-Resume.pdf", "ghost", "download"]] },
+    { hash: "experience", label: "Experience", kicker: "experience · 8+ years", title: "Where I've worked", exp: [
+        ["May 2020 — now", "SDE-4 · HomeLane", "Promoted four times, from SDE-1 to SDE-4. Lead 5–6 engineers, architect React and Next.js frontends, and build AI products."],
+        ["Jun 2019 — May 2020", "Frontend Developer · Tripeur", "Enterprise ERP and travel products in AngularJS, including flight booking."],
+        ["Apr 2018 — Jun 2019", "UI Developer · AppinessInteractive", "Responsive healthcare web apps, UI components and email templates."],
+      ], desc: "Six years at HomeLane, growing from engineer to the person leading its frontend, after two years building ERP, travel and healthcare products.",
+      tags: ["Team lead", "Frontend architecture"], actions: [["Full experience", "/about/#experience", "accent"], ["Download resume", "/assets/Tarun-Thakur-Resume.pdf", "ghost", "download"]] },
+    { hash: "work", label: "Case 1", kicker: "case 01 · HomeLane", title: "Internal AI assistant", word: "LLMs that help teams · ", mock: "c1", desc: "An assistant built on large language models that answers questions from internal knowledge, so teams spend less time searching.",
+      tags: ["AI product", "LLMs"], actions: [["Read the case", "/cases/case01/", "accent"]] },
+    { hash: "case-2", label: "Case 2", kicker: "case 02 · HomeLane", title: "Design collaboration platform", word: "made for designers · ", mock: "c2", desc: "A Canva-style tool for design teams to create and manage design assets in one place.",
+      tags: ["Internal platform", "React"], actions: [["Read the case", "/cases/case02/", "accent"]] },
+    { hash: "case-3", label: "Case 3", kicker: "case 03 · HomeLane", title: "3D design productivity platform", word: "3D in the browser · ", mock: "c3", desc: "A SketchUp-style 3D tool built into business workflows, so teams rely less on expensive licences.",
+      tags: ["3D on the web", "Internal tools"], actions: [["Read the case", "/cases/case03/", "accent"]] },
+    { hash: "case-4", label: "Case 4", kicker: "case 04 · HomeLane", title: "PHP to Next.js migration", word: "legacy → modern · ", mock: "c4", desc: "Leading the move of legacy PHP applications to Next.js, for apps that scale and are easier to maintain.",
+      tags: ["Modernisation", "Next.js"], actions: [["Read the case", "/cases/case04/", "accent"]] },
+    { hash: "case-5", label: "Case 5", kicker: "case 05 · HomeLane", title: "Leading a frontend team", word: "lift the team · ", mock: "c5", desc: "Leading 5–6 engineers through business-critical projects, with shared components, clear standards and lots of mentoring.",
+      tags: ["Leadership", "Mentoring"], actions: [["Read the case", "/cases/case05/", "accent"]] },
+    { hash: "projects", label: "NEXIUM", kicker: "project 01 · live", title: "NEXIUM", word: "every skill is a quest · ", alt: true,
+      shot: "nexium-universe", pc: "#1c1a3a", page: "nexium", desc: "A gamified AI learning platform. Every skill becomes a quest, with XP, streaks, live code challenges and an AI companion.", tags: ["AI", "Gamified learning"] },
+    { hash: "3d-characters", label: "3D Characters", kicker: "project 02 · live", title: "3D Characters", word: "meet your character · ", alt: true,
+      shot: "disney-toons", pc: "#1f8f78", page: "3d-characters", desc: "An animated 3D character showcase. Swipe through characters that match your style, mood and energy.", tags: ["3D characters", "Motion"] },
+    { hash: "milo-and-moss", label: "Milo & Moss", kicker: "project 03 · live", title: "Milo & Moss", word: "little things, big beginnings · ", alt: true,
+      shot: "miloandmoss", pc: "#2f5d3f", page: "milo-and-moss", desc: "An e-commerce storefront for organic baby clothing, Montessori wooden toys and nursery essentials.", tags: ["E-commerce", "Storefront"] },
+    { hash: "musicverse", label: "MusicVerse", kicker: "project 04 · live", title: "MusicVerse", word: "press play · ", alt: true,
+      shot: "musicverse-studio", pc: "#2a2230", page: "musicverse", desc: "A music app with live charts from Apple Music, Deezer and ListenBrainz, playing full songs through YouTube, Audius and Jamendo.", tags: ["Music app", "Public APIs"] },
+    { hash: "spacematch", label: "SpaceMatch", kicker: "project 05 · live", title: "SpaceMatch", word: "furniture that fits · ", alt: true,
+      shot: "spacematch-studio", pc: "#b8734a", page: "spacematch", desc: "Plan your room to scale, drag in real furniture and check door swings and walkways before you buy.", tags: ["2D canvas", "Interiors"] },
+    { hash: "waypost", label: "Waypost", kicker: "project 06 · live", title: "Waypost", word: "every delivery has a journey · ", alt: true,
+      shot: "waypost-delivery", pc: "#1d2a24", page: "waypost", desc: "A 3D, scroll-driven parcel tracker that follows a delivery from the warehouse to your front door.", tags: ["3D", "Scroll story"] },
+    { hash: "contact", label: "Contact", kicker: "contact", title: "Let's build something good", word: "say hello · ", cta: true,
+      desc: "Happy to talk frontend architecture, AI products, or a role you think I'd suit.",
+      actions: [["Send a message", "/contact/", "light"], ["Copy email", "", "ghost", "copy"], ["LinkedIn", "https://www.linkedin.com/in/tarunthakur", "ghost li-btn", "ext"]] },
+  ];
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const btn = ([t, href, kind, extra]) => extra === "copy"
+    ? `<button class="btn ${kind}" type="button" data-copy-email>${t}</button>`
+    : `<a class="btn ${kind}" href="${href}"${extra === "download" ? " download" : ""}${extra === "ext" ? ' target="_blank" rel="noopener"' : ""}${/li-btn/.test(kind) ? ' data-icon="linkedin"' : ""}>${t}${kind === "accent" || kind === "light" ? ' <span class="arrow">→</span>' : ""}</a>`;
+  const stage = document.getElementById("stage");
+  SLIDES.forEach((s) => {
+    let visual = "";
+    const word = `<div class="bigword" aria-hidden="true"><div class="run">${`<span>${esc(s.word)}${esc(s.word)}</span>`.repeat(2)}</div></div>`;
+    if (s.avatar) visual = `<div class="visual avatar">${word}<div class="frame"><img src="${s.avatar}" alt="3D Tarun waving" width="640" height="640"></div></div>`;
+    else if (s.exp) visual = `<div class="visual exp"><ol class="exp-list">${s.exp.map(([w, t, d], i) => `<li${i === 0 ? ' class="now"' : ""}><span class="when">${esc(w)}</span><b>${esc(t)}</b><p>${esc(d)}</p></li>`).join("")}</ol></div>`;
+    else if (s.mock) visual = `<div class="visual"><div class="frame mock" role="img" aria-label="Illustration of ${esc(s.title)}">${window.MOCKS[s.mock]}</div></div>`;
+    else if (s.img) visual = `<div class="visual">${word}<div class="frame"><img src="${s.img}" alt="" loading="lazy"></div></div>`;
+    else if (s.shot) visual = `<div class="visual" style="--pc:${s.pc}">${word}<div class="frame"><div class="bar"><i></i><i></i><i></i><span>${s.shot}.vercel.app</span></div><img src="/assets/projects/${s.shot}.webp" alt="${esc(s.title)} home page" loading="lazy" width="1200" height="750"></div></div>`;
+    const actions = s.actions || [["See details", `/projects/${s.page}/`, "accent"], ["Visit live site ↗", `https://${s.shot}.vercel.app/`, "ghost", "ext"]];
+    const parts = [
+      `<span class="kicker">${s.kicker}</span>`,
+      `<h2 class="title">${esc(s.title)}</h2>`,
+      visual,
+      `<p class="desc">${esc(s.desc)}</p>`,
+      s.tags ? `<ul class="tags">${s.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : "",
+      `<div class="actions">${actions.map(btn).join("")}</div>`,
+    ].filter(Boolean).map((h, k) => h.replace(/^<(\w+)/, `<$1 style="--k:${k}"`));
+    const el = document.createElement("section");
+    el.className = "slide" + (s.alt ? " alt" : "") + (s.cta ? " cta-slide" : "");
+    el.dataset.label = s.label; el.dataset.hash = s.hash; el.setAttribute("aria-label", s.label);
+    el.innerHTML = (visual ? word.replace('class="bigword"', 'class="bigword band"') : word) + `<div class="inner">${parts.join("")}</div>`;
+    stage.append(el);
+  });
+</script>
+<script src="/assets/site.js?v=8"></script>
+<script type="module">
+  // ---------- stage: one section on screen at a time ----------
+  const startHash = location.hash;
+  const slides = [...document.querySelectorAll(".slide")];
+  const nav = document.getElementById("stageNav"), cnt = document.getElementById("cnt");
+  document.getElementById("tot").textContent = String(slides.length).padStart(2, "0");
+  nav.innerHTML = slides.map((s, i) => `<button type="button" data-i="${i}">${s.dataset.label}</button>`).join("");
+  const navBtns = [...nav.children];
+  let idx = 0, busy = false, pauseT = 0;
+  const body = document.body;
+
+  function go(n, instant = false) {
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    if (n === idx && !instant) return;
+    const prev = slides[idx], cur = slides[n];
+    const stageEl = document.getElementById("stage");
+    // park the incoming slide on the correct side before it moves in
+    cur.style.transition = "none";
+    stageEl.classList.toggle("back", n < idx);
+    void cur.offsetHeight; cur.style.transition = "";
+    if (prev !== cur) {
+      prev.classList.remove("active"); prev.classList.add("leaving");
+      setTimeout(() => prev.classList.remove("leaving"), instant ? 0 : 1000);
+    }
+    idx = n;
+    cur.classList.add("active");
+    slides.forEach((s, i) => { s.inert = i !== n; });
+    navBtns.forEach((b, i) => b.setAttribute("aria-current", String(i === n)));
+    cnt.textContent = String(n + 1).padStart(2, "0");
+    const prevBtn = document.getElementById("prevSlide"), nextBtn = document.getElementById("nextSlide");
+    if (prevBtn) prevBtn.disabled = n === 0;
+    if (nextBtn) nextBtn.disabled = n === slides.length - 1;
+    body.classList.toggle("not-first", n > 0);
+    body.classList.toggle("on-dark", cur.classList.contains("cta-slide"));
+    history.replaceState(null, "", n === 0 ? location.pathname : "#" + cur.dataset.hash);
+    clearTimeout(pauseT);
+    if (window.__banner) {
+      if (n === 0) window.__banner.pause(false);
+      else pauseT = setTimeout(() => window.__banner.pause(true), 800);
+    }
+    busy = true; setTimeout(() => (busy = false), instant ? 0 : 700);
+  }
+  window.stageGo = (hash) => {
+    const h = hash.replace("#", "");
+    const i = h === "" || h === "room" ? 0 : slides.findIndex((s) => s.dataset.hash === h);
+    if (i < 0) return false; go(i); return true;
+  };
+  navBtns.forEach((b) => b.addEventListener("click", () => go(+b.dataset.i)));
+  document.getElementById("prevSlide")?.addEventListener("click", () => go(idx - 1));
+  document.getElementById("nextSlide")?.addEventListener("click", () => go(idx + 1));
+  go(0, true);
+  if (startHash) window.stageGo(startHash);
+  addEventListener("hashchange", () => { if (body.classList.contains("entered")) window.stageGo(location.hash); });
+
+  const canMove = () => body.classList.contains("entered") && !body.classList.contains("menu-open");
+  // wheel / trackpad: one gesture = one section
+  let acc = 0, last = 0, lastAbs = 0, waitNew = false;
+  addEventListener("wheel", (e) => {
+    if (!canMove()) return;
+    e.preventDefault();
+    const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    const now = performance.now(), gap = now - last, abs = Math.abs(d) * (e.deltaMode === 1 ? 33 : 1);
+    // a fresh swipe: after a pause, or when the delta jumps up while momentum is fading
+    const fresh = gap > 110 || abs > lastAbs * 1.5 + 6;
+    last = now; lastAbs = abs;
+    if (busy) { waitNew = true; return; }
+    if (waitNew) { if (!fresh) return; waitNew = false; acc = 0; }
+    if (gap > 200) acc = 0;
+    acc += d * (e.deltaMode === 1 ? 33 : 1);
+    if (Math.abs(acc) > 24) { go(idx + Math.sign(acc)); acc = 0; waitNew = true; }
+  }, { passive: false });
+  // touch swipe
+  let ty = 0, tx = 0;
+  addEventListener("touchstart", (e) => { ty = e.touches[0].clientY; tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener("touchend", (e) => {
+    if (!canMove() || busy) return;
+    const dy = ty - e.changedTouches[0].clientY, dx = tx - e.changedTouches[0].clientX;
+    if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx)) go(idx + Math.sign(dy));
+  }, { passive: true });
+  // keyboard
+  addEventListener("keydown", (e) => {
+    if (!canMove() || e.target.closest("input, textarea")) return;
+    if (["ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); if (!busy) go(idx + 1); }
+    if (["ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); if (!busy) go(idx - 1); }
+    if (e.key === "Home") go(0); if (e.key === "End") go(slides.length - 1);
+  });
+</script>
+</body>
+</html>

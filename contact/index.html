@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Tarun Thakur</title>
+<meta name="description" content="Get in touch with Tarun Thakur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=8">
+</head>
+<body>
+<main>
+  <section class="contact-page">
+    <div class="wrap contact-grid">
+      <div class="contact-intro">
+        <span class="eyebrow reveal">contact</span>
+        <h1 class="split-words">Let's build something <span class="hl">good</span> together</h1>
+        <p class="lead reveal">A role, a project, or a chat about frontend architecture and AI products. Your message lands straight in my inbox, and I usually reply within a couple of days.</p>
+        <ul class="contact-list">
+          <li class="reveal"><button type="button" data-copy-email class="c-row"><span class="c-ico mail" data-icon="mail"></span><span class="c-txt"><small>Email</small><b>Copy my email</b></span><span class="c-act" data-icon="copy"></span></button></li>
+          <li class="reveal"><a class="c-row" href="https://www.linkedin.com/in/tarunthakur" target="_blank" rel="noopener"><span class="c-ico li" data-icon="linkedin"></span><span class="c-txt"><small>LinkedIn</small><b>in/tarunthakur</b></span><span class="c-act" data-icon="ext"></span></a></li>
+          <li class="reveal"><a class="c-row" href="/assets/Tarun-Thakur-Resume.pdf" download><span class="c-ico cv" data-icon="file"></span><span class="c-txt"><small>Resume</small><b>Download PDF</b></span><span class="c-act" data-icon="download"></span></a></li>
+        </ul>
+      </div>
+
+      <div class="form-card reveal">
+        <h2>Send a message</h2>
+        <p>Tell me a little about what you have in mind.</p>
+        <form class="form" data-web3forms novalidate>
+          <fieldset class="opts">
+            <legend>I'm reaching out about</legend>
+            <label><input type="radio" name="topic" value="A role" checked><span>💼 A role</span></label>
+            <label><input type="radio" name="topic" value="A project"><span>🛠️ A project</span></label>
+            <label><input type="radio" name="topic" value="Just saying hi"><span>👋 Just saying hi</span></label>
+          </fieldset>
+          <div class="form-row">
+            <label>Name<input name="name" autocomplete="name" placeholder="Jane Doe" required></label>
+            <label>Email<input name="email" type="email" autocomplete="email" placeholder="jane@company.com" required></label>
+          </div>
+          <label>Message<textarea name="message" placeholder="Hi Tarun, …" required></textarea></label>
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form-foot">
+            <button class="btn accent" type="submit">Send message <span class="arrow">→</span></button>
+          </div>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="/assets/site.js?v=8"></script>
+</body>
+</html>
