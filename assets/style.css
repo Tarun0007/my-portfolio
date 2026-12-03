@@ -3589,3 +3589,149 @@ html[data-theme="dark"] .site-header .theme-btn .t-thumb {
     column-gap: 3.5rem;
   }
 }
+
+/* =========================================================
+   27. Project Image Lightbox Viewer
+   ========================================================= */
+.case-hero .shot .frame img,
+.gallery .g img,
+.phone img {
+  cursor: zoom-in;
+  transition: transform 0.35s var(--ease);
+}
+
+.gallery .g:hover img {
+  transform: scale(1.02);
+}
+
+body.lb-open {
+  overflow: hidden;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+  padding: clamp(1rem, 3vw, 2rem);
+  background: rgba(20, 16, 14, 0.92);
+  backdrop-filter: blur(0.625rem);
+  -webkit-backdrop-filter: blur(0.625rem);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.lightbox.open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.25s ease, visibility 0s linear 0s;
+}
+
+.lb-stage {
+  margin: 0;
+  grid-column: 2;
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  max-height: 88svh;
+  pointer-events: none;
+}
+
+.lb-img {
+  max-width: min(74rem, 100%);
+  max-height: 78svh;
+  width: auto;
+  height: auto;
+  border-radius: 0.875rem;
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(246, 239, 230, 0.14);
+  background: #181311;
+  pointer-events: auto;
+}
+
+.lb-cap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: rgba(246, 239, 230, 0.78);
+  text-align: center;
+}
+
+.lb-count {
+  color: #f0a084;
+  font-weight: 500;
+}
+
+.lb-close,
+.lb-nav {
+  all: unset;
+  box-sizing: border-box;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: #f6efe6;
+  background: rgba(246, 239, 230, 0.1);
+  border: 1px solid rgba(246, 239, 230, 0.18);
+  font-size: 1.25rem;
+  transition: background-color 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+}
+
+.lb-close {
+  position: fixed;
+  top: clamp(1rem, 2.5vw, 1.5rem);
+  right: clamp(1rem, 2.5vw, 1.5rem);
+  font-size: 1.4rem;
+}
+
+.lb-prev {
+  grid-column: 1;
+}
+
+.lb-next {
+  grid-column: 3;
+}
+
+.lb-close:hover,
+.lb-nav:hover {
+  background: #b8512f;
+  border-color: #b8512f;
+  transform: scale(1.06);
+}
+
+.lb-close:focus-visible,
+.lb-nav:focus-visible {
+  outline: 0.1875rem solid #b8512f;
+  outline-offset: 0.1875rem;
+}
+
+@media (max-width: 47.5rem) {
+  .lightbox {
+    grid-template-columns: 1fr;
+    padding: 4rem 0.75rem 4.5rem;
+  }
+
+  .lb-stage {
+    grid-column: 1;
+  }
+
+  .lb-nav {
+    position: fixed;
+    bottom: 1rem;
+  }
+
+  .lb-prev {
+    left: calc(50% - 3.25rem);
+  }
+
+  .lb-next {
+    right: calc(50% - 3.25rem);
+  }
+}

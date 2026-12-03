@@ -323,6 +323,84 @@ const socialIcon = (s) => (s.label === "LinkedIn" ? ICON.linkedin : s.label === 
       } finally { submit.disabled = false; submit.innerHTML = label; }
     });
   });
+  // ---------- Project image lightbox ----------
+  const galleryImgs = [...document.querySelectorAll(".case-hero .shot .frame img, .gallery .g img, .phone img")];
+  if (galleryImgs.length) {
+    const lb = document.createElement("div");
+    lb.className = "lightbox";
+    lb.setAttribute("role", "dialog");
+    lb.setAttribute("aria-modal", "true");
+    lb.setAttribute("aria-label", "Project image preview");
+    lb.inert = true;
+    lb.innerHTML = `
+      <button type="button" class="lb-close" aria-label="Close image preview">×</button>
+      <button type="button" class="lb-nav lb-prev" aria-label="Previous image">←</button>
+      <figure class="lb-stage">
+        <img class="lb-img" alt="">
+        <figcaption class="lb-cap"><span class="lb-txt"></span><span class="lb-count"></span></figcaption>
+      </figure>
+      <button type="button" class="lb-nav lb-next" aria-label="Next image">→</button>`;
+    body.append(lb);
+
+    const lbImg = lb.querySelector(".lb-img");
+    const lbTxt = lb.querySelector(".lb-txt");
+    const lbCount = lb.querySelector(".lb-count");
+    const lbClose = lb.querySelector(".lb-close");
+    const lbPrev = lb.querySelector(".lb-prev");
+    const lbNext = lb.querySelector(".lb-next");
+    let lbIdx = 0;
+    let lastFocus = null;
+
+    const showLb = (i) => {
+      lbIdx = (i + galleryImgs.length) % galleryImgs.length;
+      const srcImg = galleryImgs[lbIdx];
+      lbImg.src = srcImg.currentSrc || srcImg.src;
+      lbImg.alt = srcImg.alt || "Project screenshot";
+      lbTxt.textContent = srcImg.alt || "";
+      lbCount.textContent = `${lbIdx + 1} / ${galleryImgs.length}`;
+      lbPrev.hidden = galleryImgs.length <= 1;
+      lbNext.hidden = galleryImgs.length <= 1;
+    };
+
+    const openLb = (i) => {
+      lastFocus = document.activeElement;
+      showLb(i);
+      lb.inert = false;
+      lb.classList.add("open");
+      body.classList.add("lb-open");
+      setTimeout(() => lbClose.focus(), 40);
+    };
+
+    const closeLb = () => {
+      if (!lb.classList.contains("open")) return;
+      lb.classList.remove("open");
+      lb.inert = true;
+      body.classList.remove("lb-open");
+      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    };
+
+    galleryImgs.forEach((img, i) => {
+      img.setAttribute("tabindex", "0");
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-label", `View ${img.alt || "project image"} larger`);
+      img.addEventListener("click", () => openLb(i));
+      img.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(i); }
+      });
+    });
+
+    lbClose.addEventListener("click", closeLb);
+    lbPrev.addEventListener("click", (e) => { e.stopPropagation(); showLb(lbIdx - 1); });
+    lbNext.addEventListener("click", (e) => { e.stopPropagation(); showLb(lbIdx + 1); });
+    lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+    addEventListener("keydown", (e) => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLb();
+      else if (e.key === "ArrowLeft") showLb(lbIdx - 1);
+      else if (e.key === "ArrowRight") showLb(lbIdx + 1);
+    });
+  }
+
   // ---------- Vercel Web Analytics ----------
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
