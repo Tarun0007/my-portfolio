@@ -1,4 +1,4 @@
-// ==== EDIT ME: your details (used on every page) ====
+// Site configuration
 const SITE = {
   name: "Tarun Thakur",
   initials: "TT",
@@ -8,8 +8,7 @@ const SITE = {
   // Paste your Web3Forms access key here (https://web3forms.com). It is safe to keep in the page.
   web3formsKey: "YOUR_WEB3FORMS_ACCESS_KEY",
   socials: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/tarunthakur" },
-    { label: "Resume", href: "/assets/Tarun-Thakur-Resume.pdf" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/tarun-thakur-851604142/" },
   ],
   cases: [
     { href: "/cases/case01/", title: "Internal AI assistant", kind: "AI product" },
@@ -20,11 +19,11 @@ const SITE = {
   ],
   projects: [
     { href: "/projects/nexium/", title: "NEXIUM", kind: "AI learning" },
-    { href: "/projects/3d-characters/", title: "3D Characters", kind: "3D" },
-    { href: "/projects/milo-and-moss/", title: "Milo & Moss", kind: "E-commerce" },
-    { href: "/projects/musicverse/", title: "MusicVerse", kind: "Music" },
     { href: "/projects/spacematch/", title: "SpaceMatch", kind: "Interiors" },
     { href: "/projects/waypost/", title: "Waypost", kind: "3D story" },
+    { href: "/projects/musicverse/", title: "MusicVerse", kind: "Music" },
+    { href: "/projects/3d-characters/", title: "3D Characters", kind: "3D" },
+    { href: "/projects/milo-and-moss/", title: "Milo & Moss", kind: "E-commerce" },
   ],
 };
 window.SITE = SITE;
@@ -37,15 +36,27 @@ const ICON = {
   file: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7M8.5 17h5"/></svg>',
   copy: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg>',
   ext: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+  sun: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>',
 };
 window.ICON = ICON;
 const socialIcon = (s) => (s.label === "LinkedIn" ? ICON.linkedin : s.label === "Resume" ? ICON.download : "");
 
 (function () {
   const body = document.body;
+  const root = document.documentElement;
   const here = location.pathname.replace(/index\.html$/, "");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cur = (href) => (href === here || (href === "/#work" && here.startsWith("/cases/")) || (href === "/#projects" && here.startsWith("/projects/")) ? ' aria-current="page"' : "");
+
+  // ---------- theme (light / dark) ----------
+  let theme = "light";
+  try {
+    const saved = localStorage.getItem("theme");
+    if (saved === "dark" || saved === "light") theme = saved;
+    else if (matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
+  } catch (e) {}
+  root.dataset.theme = theme;
 
   // ---------- header ----------
   const header = document.createElement("header");
@@ -58,8 +69,10 @@ const socialIcon = (s) => (s.label === "LinkedIn" ? ICON.linkedin : s.label === 
         <a href="/about/"${cur("/about/")}>About</a>
         <a href="/#work"${cur("/#work")}>Work</a>
         <a href="/#projects"${cur("/#projects")}>Projects</a>
+        <a href="/contact/"${cur("/contact/")}>Contact</a>
       </nav>
       <a class="talk-link" href="/contact/"${cur("/contact/")}>Let's talk</a>
+      <button type="button" class="theme-btn" id="themeBtn" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"></button>
       <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
     </div>`;
   // favicon from the same logo
@@ -80,7 +93,7 @@ const socialIcon = (s) => (s.label === "LinkedIn" ? ICON.linkedin : s.label === 
 
   // ---------- menu ----------
   const menu = document.createElement("nav");
-  menu.className = "menu"; menu.id = "menu"; menu.setAttribute("aria-label", "Site menu");
+  menu.className = "menu"; menu.id = "menu"; menu.setAttribute("aria-label", "Site menu"); menu.setAttribute("data-lenis-prevent", "");
   menu.innerHTML = `
     <ol>
       <li><a href="/"${cur("/")}>Home</a></li>
@@ -95,9 +108,34 @@ const socialIcon = (s) => (s.label === "LinkedIn" ? ICON.linkedin : s.label === 
       <h4>// live projects</h4>
       <ul class="sub">${SITE.projects.map((c) => `<li><a href="${c.href}"${cur(c.href)}>${c.title} <span>${c.kind}</span></a></li>`).join("")}</ul>
     </div>
-    <div class="menu-foot">${SITE.socials.map((s) => `<a class="ico-link" href="${s.href}"${s.href.startsWith("http") ? ' target="_blank" rel="noopener"' : " download"}>${socialIcon(s)}${s.label}</a>`).join("")}<a href="/contact/">Say hello →</a></div>`;
+    <div class="menu-foot">${SITE.socials.map((s) => `<a class="ico-link" href="${s.href}"${s.href.startsWith("http") ? ' target="_blank" rel="noopener"' : " download"}>${socialIcon(s)}${s.label}</a>`).join("")}<button type="button" class="ico-link menu-theme-btn" data-theme-toggle aria-pressed="false"></button><a href="/contact/">Say hello →</a></div>`;
   body.prepend(menu);
   menu.inert = true;
+
+  const themeBtns = document.querySelectorAll("[data-theme-toggle]");
+  const syncThemeUI = () => {
+    const dark = root.dataset.theme === "dark";
+    themeBtns.forEach((b) => {
+      const isHeader = b.classList.contains("theme-btn");
+      b.innerHTML = isHeader
+        ? `<span class="t-track" aria-hidden="true"><span class="t-stars"><i></i><i></i><i></i></span><span class="t-thumb">${dark ? ICON.moon : ICON.sun}</span></span>`
+        : `${dark ? ICON.sun : ICON.moon}<span>${dark ? "Light mode" : "Dark mode"}</span>`;
+      b.setAttribute("aria-pressed", String(dark));
+      b.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      b.title = dark ? "Switch to light mode" : "Switch to dark mode";
+    });
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", dark ? "#181311" : "#fcf9f4");
+  };
+  syncThemeUI();
+  themeBtns.forEach((b) =>
+    b.addEventListener("click", () => {
+      theme = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = theme;
+      try { localStorage.setItem("theme", theme); } catch (e) {}
+      syncThemeUI();
+    })
+  );
 
   const btn = header.querySelector("#menuBtn");
   let lenis = null;
@@ -133,8 +171,22 @@ const socialIcon = (s) => (s.label === "LinkedIn" ? ICON.linkedin : s.label === 
     <nav><a href="/about/">About</a><a href="/#work">Work</a><a href="/#projects">Projects</a><a href="/contact/">Contact</a>${SITE.socials.map((s) => `<a class="ico-link" href="${s.href}"${s.href.startsWith("http") ? ' target="_blank" rel="noopener"' : " download"}>${socialIcon(s)}${s.label}</a>`).join("")}</nav>`;
   body.append(f);
 
-  // ---------- reading progress + back-to-top on subpages ----------
+  // ---------- reading progress + back-to-top + landing curtain on subpages ----------
   if (!body.classList.contains("stage-mode")) {
+    if (!reduced) {
+      const curtain = document.createElement("div");
+      curtain.className = "page-curtain";
+      curtain.setAttribute("aria-hidden", "true");
+      curtain.innerHTML = LOGO;
+      body.append(curtain);
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          curtain.classList.add("out");
+          setTimeout(() => curtain.remove(), 650);
+        }, 240);
+      });
+    }
+
     const prog = document.createElement("div");
     prog.className = "read-progress";
     prog.setAttribute("aria-hidden", "true");
@@ -216,11 +268,18 @@ const socialIcon = (s) => (s.label === "LinkedIn" ? ICON.linkedin : s.label === 
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
   }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-  document.querySelectorAll(".reveal, .split-words").forEach((el) => {
-    if (el.getBoundingClientRect().top < innerHeight * 0.95 && !el.closest(".hero")) el.classList.add("in");
-    else io.observe(el);
+  requestAnimationFrame(() => {
+    document.querySelectorAll(".reveal, .split-words").forEach((el) => {
+      if (el.getBoundingClientRect().top < innerHeight * 0.95 && !el.closest(".hero")) el.classList.add("in");
+      else io.observe(el);
+    });
   });
 
+  document.querySelectorAll(".case-meta dd").forEach((dd) => {
+    if (dd.textContent.trim() === "Live ●") {
+      dd.innerHTML = 'Live <span class="live-dot" aria-hidden="true">●</span>';
+    }
+  });
   document.querySelectorAll("[data-icon]").forEach((el) => { if (ICON[el.dataset.icon] && !el.querySelector("svg")) el.insertAdjacentHTML("afterbegin", ICON[el.dataset.icon]); });
   document.querySelectorAll(".btn[data-copy-email]:not([data-icon])").forEach((el) => el.insertAdjacentHTML("afterbegin", ICON.mail));
   document.querySelectorAll('.btn[download]:not([data-icon])').forEach((el) => el.insertAdjacentHTML("afterbegin", ICON.download));
@@ -264,4 +323,12 @@ const socialIcon = (s) => (s.label === "LinkedIn" ? ICON.linkedin : s.label === 
       } finally { submit.disabled = false; submit.innerHTML = label; }
     });
   });
+  // ---------- Vercel Web Analytics ----------
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    const vaScript = document.createElement("script");
+    vaScript.defer = true;
+    vaScript.src = "/_vercel/insights/script.js";
+    document.head.append(vaScript);
+  }
 })();

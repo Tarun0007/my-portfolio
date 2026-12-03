@@ -56,29 +56,20 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Skip overlay for returning visitors or deep-linked hashes
-  const seen = (() => {
-    try {
-      return sessionStorage.getItem("entered") === "1";
-    } catch (e) {
-      return false;
-    }
-  })();
-
-  if (seen || location.hash) {
+  if (location.hash) {
     if (loadingEl) loadingEl.style.display = "none";
     markEntered();
   } else {
     const scheduleHideLoading = () => {
       if (loaderTimer || loadingEl?.dataset.hidden === "true") return;
-      loaderTimer = setTimeout(() => hideLoading(false), 2200);
+      loaderTimer = setTimeout(() => hideLoading(false), 4500);
     };
 
     if (idleVideo.readyState >= 2) {
       scheduleHideLoading();
     } else {
       idleVideo.addEventListener("loadeddata", scheduleHideLoading, { once: true });
-      setTimeout(scheduleHideLoading, 1600);
+      setTimeout(scheduleHideLoading, 3200);
     }
 
     loadingEl?.addEventListener("click", () => hideLoading(true));
@@ -100,13 +91,18 @@ document.addEventListener("DOMContentLoaded", () => {
     body.classList.add("drawer-open");
     sidePanel.setAttribute("aria-hidden", "false");
 
-    const shiftX = window.innerWidth > 768 ? -Math.min(240, window.innerWidth * 0.2) : 0;
+    const isMobile = window.innerWidth <= 768;
+    const shiftX = isMobile ? 0 : -Math.min(150, window.innerWidth * 0.12);
+    const shiftY = isMobile ? -Math.min(120, window.innerHeight * 0.14) : 0;
 
     if (window.gsap) {
       gsap
         .timeline()
         .to(stageInner, {
           x: shiftX,
+          y: shiftY,
+          scale: isMobile ? 1 : 1.14,
+          transformOrigin: isMobile ? "50% 50%" : "0% 50%",
           duration: 1.25,
           ease: "elastic.out(1, 0.62)",
         })
@@ -114,13 +110,14 @@ document.addEventListener("DOMContentLoaded", () => {
           sidePanel,
           {
             x: 0,
-            duration: 1.0,
+            y: 0,
+            duration: 0.9,
             ease: "power3.out",
           },
           0
         );
     } else {
-      sidePanel.style.transform = "translateX(0)";
+      sidePanel.style.transform = "translate(0, 0)";
     }
   }
 
@@ -176,25 +173,29 @@ document.addEventListener("DOMContentLoaded", () => {
     hotspot.setAttribute("tabindex", "0");
     hotspot.setAttribute("aria-label", "Talk to Tarun to open profile");
 
+    const isMobile = window.innerWidth <= 768;
+
     if (window.gsap && !immediate) {
       gsap
         .timeline()
         .to(sidePanel, {
-          xPercent: 100,
+          xPercent: isMobile ? 0 : 100,
+          yPercent: isMobile ? 100 : 0,
           x: 0,
+          y: 0,
           duration: 0.45,
           ease: "power2.in",
           onComplete: () => {
             if (!drawerOpened) gsap.set(sidePanel, { clearProps: "transform" });
           },
         })
-        .to(stageInner, { x: 0, duration: 0.65, ease: "power3.out" }, 0);
+        .to(stageInner, { x: 0, y: 0, scale: 1, duration: 0.65, ease: "power3.out" }, 0);
     } else {
       if (window.gsap) {
         gsap.set(sidePanel, { clearProps: "transform" });
-        gsap.set(stageInner, { x: 0 });
+        gsap.set(stageInner, { x: 0, y: 0, scale: 1 });
       } else {
-        sidePanel.style.transform = "translateX(100%)";
+        sidePanel.style.transform = isMobile ? "translateY(100%)" : "translateX(100%)";
       }
     }
 

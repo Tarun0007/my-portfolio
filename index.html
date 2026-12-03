@@ -5,13 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tarun Thakur — Frontend Architect &amp; AI Product Engineer</title>
 <meta name="description" content="Tarun Thakur — frontend architect and AI product engineer. React, Next.js, TypeScript and LLM-powered products.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Tarun Thakur">
+<meta name="keywords" content="Tarun Thakur, Frontend Architect, AI Product Engineer, React, Next.js, TypeScript, HomeLane, SDE-4, LLM">
+<link rel="canonical" href="https://tarunthakur.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tarun Thakur">
+<meta property="og:title" content="Tarun Thakur — Frontend Architect &amp; AI Product Engineer">
+<meta property="og:description" content="Tarun Thakur — frontend architect and AI product engineer. React, Next.js, TypeScript and LLM-powered products.">
+<meta property="og:url" content="https://tarunthakur.dev/">
+<meta property="og:image" content="https://tarunthakur.dev/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tarun Thakur — Frontend Architect &amp; AI Product Engineer">
+<meta name="twitter:description" content="Tarun Thakur — frontend architect and AI product engineer. React, Next.js, TypeScript and LLM-powered products.">
+<meta name="twitter:image" content="https://tarunthakur.dev/icon-512.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Tarun Thakur", "url": "https://tarunthakur.dev/", "jobTitle": "Software Development Engineer IV (Frontend Architect & AI Product Engineer)", "worksFor": {"@type": "Organization", "name": "HomeLane"}, "sameAs": ["https://www.linkedin.com/in/tarun-thakur-851604142/"], "knowsAbout": ["React", "Next.js", "TypeScript", "Node.js", "LLM Integration", "Frontend Architecture"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=8">
-<link rel="stylesheet" href="/assets/banner.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=50">
+<link rel="stylesheet" href="/assets/banner.css?v=14">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-<script src="/assets/banner.js?v=3" defer></script>
+<script src="/assets/banner.js?v=7" defer></script>
 </head>
 <body class="locked stage-mode">
 
@@ -64,6 +79,7 @@
           tabindex="0"
           aria-label="Talk to Tarun to open profile"
         ></div>
+        <div class="mobile-tap-pill" aria-hidden="true">👋 Tap Tarun</div>
       </div>
 
       <div class="banner-hint" aria-hidden="false">
@@ -104,6 +120,7 @@
 </main>
 
 <nav class="stage-nav" id="stageNav" aria-label="Sections"></nav>
+<div class="fixed-marquee" id="fixedMarquee" aria-hidden="true"><div class="run"><span id="marqueeA"></span><span id="marqueeB"></span></div></div>
 <div class="stage-count">
   <div class="stage-arrows" role="group" aria-label="Slide navigation">
     <button type="button" id="prevSlide" aria-label="Previous slide">↑</button>
@@ -113,19 +130,18 @@
   <span class="hint" aria-hidden="true"></span>
 </div>
 
-<script src="/assets/mocks.js?v=7"></script>
+<script src="/assets/mocks.js?v=12"></script>
 <script>
-  // ==== EDIT ME: the sections after the room ====
   const SLIDES = [
     { hash: "about-me", label: "About", kicker: "about", title: "Frontend architect with 8+ years in React", word: "frontend architect · AI product engineer · ",
-      avatar: "/assets/avatar.webp", desc: "Building scalable web apps with React, Next.js and TypeScript, shipping AI products and leading the teams that make them.",
-      tags: ["React", "Next.js", "AI products"], actions: [["More about me", "/about/", "accent"], ["Download resume", "/assets/Tarun-Thakur-Resume.pdf", "ghost", "download"]] },
-    { hash: "experience", label: "Experience", kicker: "experience · 8+ years", title: "Where I've worked", exp: [
+      avatar: "/assets/waving/about.gif?v=3", desc: "Building scalable web apps with React, Next.js and TypeScript, shipping AI products and leading the teams that make them.",
+      tags: ["React", "Next.js", "AI products"], actions: [["More about me", "/about/", "accent"]] },
+    { hash: "experience", label: "Experience", kicker: "experience · 8+ years", title: "Where I've worked", word: "8+ years · frontend & AI · ", exp: [
         ["May 2020 — now", "SDE-4 · HomeLane", "Promoted four times, from SDE-1 to SDE-4. Lead 5–6 engineers, architect React and Next.js frontends, and build AI products."],
         ["Jun 2019 — May 2020", "Frontend Developer · Tripeur", "Enterprise ERP and travel products in AngularJS, including flight booking."],
         ["Apr 2018 — Jun 2019", "UI Developer · AppinessInteractive", "Responsive healthcare web apps, UI components and email templates."],
       ], desc: "Six years at HomeLane, growing from engineer to the person leading its frontend, after two years building ERP, travel and healthcare products.",
-      tags: ["Team lead", "Frontend architecture"], actions: [["Full experience", "/about/#experience", "accent"], ["Download resume", "/assets/Tarun-Thakur-Resume.pdf", "ghost", "download"]] },
+      tags: ["Team lead", "Frontend architecture"], actions: [["Full experience", "/about/#experience", "accent"]] },
     { hash: "work", label: "Case 1", kicker: "case 01 · HomeLane", title: "Internal AI assistant", word: "LLMs that help teams · ", mock: "c1", desc: "An assistant built on large language models that answers questions from internal knowledge, so teams spend less time searching.",
       tags: ["AI product", "LLMs"], actions: [["Read the case", "/cases/case01/", "accent"]] },
     { hash: "case-2", label: "Case 2", kicker: "case 02 · HomeLane", title: "Design collaboration platform", word: "made for designers · ", mock: "c2", desc: "A Canva-style tool for design teams to create and manage design assets in one place.",
@@ -138,19 +154,20 @@
       tags: ["Leadership", "Mentoring"], actions: [["Read the case", "/cases/case05/", "accent"]] },
     { hash: "projects", label: "NEXIUM", kicker: "project 01 · live", title: "NEXIUM", word: "every skill is a quest · ", alt: true,
       shot: "nexium-universe", pc: "#1c1a3a", page: "nexium", desc: "A gamified AI learning platform. Every skill becomes a quest, with XP, streaks, live code challenges and an AI companion.", tags: ["AI", "Gamified learning"] },
-    { hash: "3d-characters", label: "3D Characters", kicker: "project 02 · live", title: "3D Characters", word: "meet your character · ", alt: true,
-      shot: "disney-toons", pc: "#1f8f78", page: "3d-characters", desc: "An animated 3D character showcase. Swipe through characters that match your style, mood and energy.", tags: ["3D characters", "Motion"] },
-    { hash: "milo-and-moss", label: "Milo & Moss", kicker: "project 03 · live", title: "Milo & Moss", word: "little things, big beginnings · ", alt: true,
-      shot: "miloandmoss", pc: "#2f5d3f", page: "milo-and-moss", desc: "An e-commerce storefront for organic baby clothing, Montessori wooden toys and nursery essentials.", tags: ["E-commerce", "Storefront"] },
+    { hash: "spacematch", label: "SpaceMatch", kicker: "project 02 · live", title: "SpaceMatch", word: "furniture that fits · ", alt: true,
+      shot: "spacematch-studio", pc: "#b8734a", page: "spacematch", desc: "Plan your room to scale, drag in real furniture and check door swings and walkways before you buy.", tags: ["2D canvas", "Interiors"] },
+    { hash: "waypost", label: "Waypost", kicker: "project 03 · live", title: "Waypost", word: "every delivery has a journey · ", alt: true,
+      shot: "waypost-delivery", pc: "#1d2a24", page: "waypost", desc: "A 3D, scroll-driven parcel tracker that follows a delivery from the warehouse to your front door.", tags: ["3D", "Scroll story"] },
     { hash: "musicverse", label: "MusicVerse", kicker: "project 04 · live", title: "MusicVerse", word: "press play · ", alt: true,
       shot: "musicverse-studio", pc: "#2a2230", page: "musicverse", desc: "A music app with live charts from Apple Music, Deezer and ListenBrainz, playing full songs through YouTube, Audius and Jamendo.", tags: ["Music app", "Public APIs"] },
-    { hash: "spacematch", label: "SpaceMatch", kicker: "project 05 · live", title: "SpaceMatch", word: "furniture that fits · ", alt: true,
-      shot: "spacematch-studio", pc: "#b8734a", page: "spacematch", desc: "Plan your room to scale, drag in real furniture and check door swings and walkways before you buy.", tags: ["2D canvas", "Interiors"] },
-    { hash: "waypost", label: "Waypost", kicker: "project 06 · live", title: "Waypost", word: "every delivery has a journey · ", alt: true,
-      shot: "waypost-delivery", pc: "#1d2a24", page: "waypost", desc: "A 3D, scroll-driven parcel tracker that follows a delivery from the warehouse to your front door.", tags: ["3D", "Scroll story"] },
+    { hash: "3d-characters", label: "3D Characters", kicker: "project 05 · live", title: "3D Characters", word: "meet your character · ", alt: true,
+      shot: "disney-toons", pc: "#1f8f78", page: "3d-characters", desc: "An animated 3D character showcase. Swipe through characters that match your style, mood and energy.", tags: ["3D characters", "Motion"] },
+    { hash: "milo-and-moss", label: "Milo & Moss", kicker: "project 06 · live", title: "Milo & Moss", word: "little things, big beginnings · ", alt: true,
+      shot: "miloandmoss", pc: "#2f5d3f", page: "milo-and-moss", desc: "An e-commerce storefront for organic baby clothing, Montessori wooden toys and nursery essentials.", tags: ["E-commerce", "Storefront"] },
     { hash: "contact", label: "Contact", kicker: "contact", title: "Let's build something good", word: "say hello · ", cta: true,
+      avatar: "/assets/waving/contact.gif?v=4",
       desc: "Happy to talk frontend architecture, AI products, or a role you think I'd suit.",
-      actions: [["Send a message", "/contact/", "light"], ["Copy email", "", "ghost", "copy"], ["LinkedIn", "https://www.linkedin.com/in/tarunthakur", "ghost li-btn", "ext"]] },
+      actions: [["Send a message", "/contact/", "light"], ["Copy email", "", "ghost", "copy"], ["LinkedIn", "https://www.linkedin.com/in/tarun-thakur-851604142/", "ghost li-btn", "ext"]] },
   ];
 
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -161,10 +178,9 @@
   SLIDES.forEach((s) => {
     let visual = "";
     const word = `<div class="bigword" aria-hidden="true"><div class="run">${`<span>${esc(s.word)}${esc(s.word)}</span>`.repeat(2)}</div></div>`;
-    if (s.avatar) visual = `<div class="visual avatar">${word}<div class="frame"><img src="${s.avatar}" alt="3D Tarun waving" width="640" height="640"></div></div>`;
+    if (s.avatar) visual = `<div class="visual avatar"><div class="frame">${s.cta ? '<a class="contact-hi" href="/contact/">👋 Say Hi!</a>' : ''}<img class="waving-gif" data-gif-src="${s.avatar}" src="${s.avatar}" alt="Animated 3D Tarun"></div></div>`;
     else if (s.exp) visual = `<div class="visual exp"><ol class="exp-list">${s.exp.map(([w, t, d], i) => `<li${i === 0 ? ' class="now"' : ""}><span class="when">${esc(w)}</span><b>${esc(t)}</b><p>${esc(d)}</p></li>`).join("")}</ol></div>`;
     else if (s.mock) visual = `<div class="visual"><div class="frame mock" role="img" aria-label="Illustration of ${esc(s.title)}">${window.MOCKS[s.mock]}</div></div>`;
-    else if (s.img) visual = `<div class="visual">${word}<div class="frame"><img src="${s.img}" alt="" loading="lazy"></div></div>`;
     else if (s.shot) visual = `<div class="visual" style="--pc:${s.pc}">${word}<div class="frame"><div class="bar"><i></i><i></i><i></i><span>${s.shot}.vercel.app</span></div><img src="/assets/projects/${s.shot}.webp" alt="${esc(s.title)} home page" loading="lazy" width="1200" height="750"></div></div>`;
     const actions = s.actions || [["See details", `/projects/${s.page}/`, "accent"], ["Visit live site ↗", `https://${s.shot}.vercel.app/`, "ghost", "ext"]];
     const parts = [
@@ -177,12 +193,12 @@
     ].filter(Boolean).map((h, k) => h.replace(/^<(\w+)/, `<$1 style="--k:${k}"`));
     const el = document.createElement("section");
     el.className = "slide" + (s.alt ? " alt" : "") + (s.cta ? " cta-slide" : "");
-    el.dataset.label = s.label; el.dataset.hash = s.hash; el.setAttribute("aria-label", s.label);
-    el.innerHTML = (visual ? word.replace('class="bigword"', 'class="bigword band"') : word) + `<div class="inner">${parts.join("")}</div>`;
+    el.dataset.label = s.label; el.dataset.hash = s.hash; el.dataset.word = s.word || ""; el.setAttribute("aria-label", s.label);
+    el.innerHTML = `<div class="inner">${parts.join("")}</div>`;
     stage.append(el);
   });
 </script>
-<script src="/assets/site.js?v=8"></script>
+<script src="/assets/site.js?v=24"></script>
 <script type="module">
   // ---------- stage: one section on screen at a time ----------
   const startHash = location.hash;
@@ -191,29 +207,93 @@
   document.getElementById("tot").textContent = String(slides.length).padStart(2, "0");
   nav.innerHTML = slides.map((s, i) => `<button type="button" data-i="${i}">${s.dataset.label}</button>`).join("");
   const navBtns = [...nav.children];
-  let idx = 0, busy = false, pauseT = 0;
+  const stageEl = document.getElementById("stage");
+  let idx = 0, pauseT = 0, unlocked = false, ignoreObs = false;
   const body = document.body;
 
-  function go(n, instant = false) {
-    n = Math.max(0, Math.min(slides.length - 1, n));
-    if (n === idx && !instant) return;
-    const prev = slides[idx], cur = slides[n];
-    const stageEl = document.getElementById("stage");
-    // park the incoming slide on the correct side before it moves in
-    cur.style.transition = "none";
-    stageEl.classList.toggle("back", n < idx);
-    void cur.offsetHeight; cur.style.transition = "";
-    if (prev !== cur) {
-      prev.classList.remove("active"); prev.classList.add("leaving");
-      setTimeout(() => prev.classList.remove("leaving"), instant ? 0 : 1000);
+  function dismissRoom(targetIdx) {
+    if (!unlocked) {
+      unlocked = true;
+      body.classList.add("stage-unlocked", "room-dismissed");
+      stageEl.style.scrollBehavior = "auto";
+      slides[targetIdx].scrollIntoView({ behavior: "auto", block: "start" });
+      stageEl.style.scrollBehavior = "";
     }
+  }
+
+  function showRoom() {
+    ignoreObs = true;
+    unlocked = false;
+    body.classList.remove("stage-unlocked", "room-dismissed");
+    window.__banner?.reset?.();
+    setActive(0);
+    stageEl.style.scrollBehavior = "auto";
+    stageEl.scrollTop = 0;
+    requestAnimationFrame(() => {
+      stageEl.style.scrollBehavior = "";
+      setTimeout(() => { ignoreObs = false; }, 150);
+    });
+  }
+
+  document.querySelector(".site-header .brand")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    showRoom();
+  });
+
+  const marqueeA = document.getElementById("marqueeA"), marqueeB = document.getElementById("marqueeB");
+  const fixedMarquee = document.getElementById("fixedMarquee");
+
+  function setActive(n) {
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    if (n > 0 && !unlocked) dismissRoom(n);
     idx = n;
-    cur.classList.add("active");
-    slides.forEach((s, i) => { s.inert = i !== n; });
+    const cur = slides[n];
+    const w = cur.dataset.word || "";
+    if (marqueeA && marqueeB && fixedMarquee && w) {
+      const txt = w.repeat(4);
+      if (marqueeA.textContent !== txt) {
+        marqueeA.textContent = txt;
+        marqueeB.textContent = txt;
+        // Keep constant px/sec speed regardless of text length
+        const runEl = fixedMarquee.querySelector(".run");
+        if (runEl) {
+          requestAnimationFrame(() => {
+            const wPx = marqueeA.offsetWidth || 1600;
+            runEl.style.animationDuration = Math.max(10, wPx / 85).toFixed(2) + "s";
+          });
+        }
+        // Trigger swap animation on section change
+        fixedMarquee.classList.remove("swap");
+        void fixedMarquee.offsetWidth;
+        fixedMarquee.classList.add("swap");
+      }
+    }
+    if (fixedMarquee) {
+      fixedMarquee.classList.toggle("alt", cur.classList.contains("alt"));
+      fixedMarquee.classList.toggle("dark", cur.classList.contains("cta-slide"));
+    }
+    const gif = cur.querySelector("img.waving-gif");
+    if (gif && n > 0 && gif.dataset.gifSrc) {
+      fetch(gif.dataset.gifSrc)
+        .then((r) => r.blob())
+        .then((blob) => {
+          if (gif._blobUrl) URL.revokeObjectURL(gif._blobUrl);
+          gif._blobUrl = URL.createObjectURL(blob);
+          gif.src = gif._blobUrl;
+        })
+        .catch(() => { gif.src = gif.dataset.gifSrc; });
+    }
+    slides.forEach((s, i) => {
+      s.classList.toggle("active", i === n);
+      s.inert = i !== n;
+    });
     navBtns.forEach((b, i) => b.setAttribute("aria-current", String(i === n)));
     cnt.textContent = String(n + 1).padStart(2, "0");
+    cnt.classList.remove("tick");
+    void cnt.offsetWidth;
+    cnt.classList.add("tick");
     const prevBtn = document.getElementById("prevSlide"), nextBtn = document.getElementById("nextSlide");
-    if (prevBtn) prevBtn.disabled = n === 0;
+    if (prevBtn) prevBtn.disabled = n <= 1;
     if (nextBtn) nextBtn.disabled = n === slides.length - 1;
     body.classList.toggle("not-first", n > 0);
     body.classList.toggle("on-dark", cur.classList.contains("cta-slide"));
@@ -221,10 +301,33 @@
     clearTimeout(pauseT);
     if (window.__banner) {
       if (n === 0) window.__banner.pause(false);
-      else pauseT = setTimeout(() => window.__banner.pause(true), 800);
+      else pauseT = setTimeout(() => window.__banner.pause(true), 400);
     }
-    busy = true; setTimeout(() => (busy = false), instant ? 0 : 700);
   }
+
+  function go(n, instant = false) {
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    if (n === 0) { showRoom(); return; }
+    const wasLocked = !unlocked;
+    if (wasLocked) {
+      unlocked = true;
+      body.classList.add("stage-unlocked", "room-dismissed");
+    }
+    setActive(n);
+    slides[n].scrollIntoView({ behavior: (instant || wasLocked) ? "auto" : "smooth", block: "start" });
+  }
+
+  // Native IntersectionObserver syncs active slide & entrance animations during trackpad/touch scroll-snap
+  const slideObs = new IntersectionObserver((entries) => {
+    if (ignoreObs) return;
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const i = slides.indexOf(entry.target);
+      if (i >= 0 && i !== idx) setActive(i);
+    });
+  }, { root: stageEl, threshold: 0.55 });
+  slides.forEach((s) => slideObs.observe(s));
+
   window.stageGo = (hash) => {
     const h = hash.replace("#", "");
     const i = h === "" || h === "room" ? 0 : slides.findIndex((s) => s.dataset.hash === h);
@@ -233,40 +336,19 @@
   navBtns.forEach((b) => b.addEventListener("click", () => go(+b.dataset.i)));
   document.getElementById("prevSlide")?.addEventListener("click", () => go(idx - 1));
   document.getElementById("nextSlide")?.addEventListener("click", () => go(idx + 1));
-  go(0, true);
-  if (startHash) window.stageGo(startHash);
+  if (startHash && window.stageGo(startHash)) {
+    // Deep-linked directly to a section (e.g. /#work or /#projects) without showing the banner
+  } else {
+    go(0, true);
+  }
   addEventListener("hashchange", () => { if (body.classList.contains("entered")) window.stageGo(location.hash); });
 
-  const canMove = () => body.classList.contains("entered") && !body.classList.contains("menu-open");
-  // wheel / trackpad: one gesture = one section
-  let acc = 0, last = 0, lastAbs = 0, waitNew = false;
-  addEventListener("wheel", (e) => {
-    if (!canMove()) return;
-    e.preventDefault();
-    const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-    const now = performance.now(), gap = now - last, abs = Math.abs(d) * (e.deltaMode === 1 ? 33 : 1);
-    // a fresh swipe: after a pause, or when the delta jumps up while momentum is fading
-    const fresh = gap > 110 || abs > lastAbs * 1.5 + 6;
-    last = now; lastAbs = abs;
-    if (busy) { waitNew = true; return; }
-    if (waitNew) { if (!fresh) return; waitNew = false; acc = 0; }
-    if (gap > 200) acc = 0;
-    acc += d * (e.deltaMode === 1 ? 33 : 1);
-    if (Math.abs(acc) > 24) { go(idx + Math.sign(acc)); acc = 0; waitNew = true; }
-  }, { passive: false });
-  // touch swipe
-  let ty = 0, tx = 0;
-  addEventListener("touchstart", (e) => { ty = e.touches[0].clientY; tx = e.touches[0].clientX; }, { passive: true });
-  addEventListener("touchend", (e) => {
-    if (!canMove() || busy) return;
-    const dy = ty - e.changedTouches[0].clientY, dx = tx - e.changedTouches[0].clientX;
-    if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx)) go(idx + Math.sign(dy));
-  }, { passive: true });
+  const canMove = () => body.classList.contains("entered") && !body.classList.contains("menu-open") && unlocked;
   // keyboard
   addEventListener("keydown", (e) => {
     if (!canMove() || e.target.closest("input, textarea")) return;
-    if (["ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); if (!busy) go(idx + 1); }
-    if (["ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); if (!busy) go(idx - 1); }
+    if (["ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(idx + 1); }
+    if (["ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); go(idx - 1); }
     if (e.key === "Home") go(0); if (e.key === "End") go(slides.length - 1);
   });
 </script>
