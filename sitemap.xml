@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tarunthakur.dev/</loc><priority>1.0</priority></url>
-  <url><loc>https://tarunthakur.dev/about/</loc><priority>0.9</priority></url>
-  <url><loc>https://tarunthakur.dev/contact/</loc><priority>0.8</priority></url>
-  <url><loc>https://tarunthakur.dev/cases/case01/</loc><priority>0.8</priority></url>
-  <url><loc>https://tarunthakur.dev/cases/case02/</loc><priority>0.8</priority></url>
-  <url><loc>https://tarunthakur.dev/cases/case03/</loc><priority>0.8</priority></url>
-  <url><loc>https://tarunthakur.dev/cases/case04/</loc><priority>0.8</priority></url>
-  <url><loc>https://tarunthakur.dev/cases/case05/</loc><priority>0.8</priority></url>
-  <url><loc>https://tarunthakur.dev/projects/nexium/</loc><priority>0.8</priority></url>
-  <url><loc>https://tarunthakur.dev/projects/3d-characters/</loc><priority>0.8</priority></url>
-  <url><loc>https://tarunthakur.dev/projects/milo-and-moss/</loc><priority>0.8</priority></url>
-  <url><loc>https://tarunthakur.dev/projects/musicverse/</loc><priority>0.8</priority></url>
-  <url><loc>https://tarunthakur.dev/projects/spacematch/</loc><priority>0.8</priority></url>
-  <url><loc>https://tarunthakur.dev/projects/waypost/</loc><priority>0.8</priority></url>
+  <url><loc>https://tarun-thakur-dev.vercel.app/</loc><priority>1.0</priority></url>
+  <url><loc>https://tarun-thakur-dev.vercel.app/about/</loc><priority>0.9</priority></url>
+  <url><loc>https://tarun-thakur-dev.vercel.app/contact/</loc><priority>0.8</priority></url>
+  <url><loc>https://tarun-thakur-dev.vercel.app/cases/case01/</loc><priority>0.8</priority></url>
+  <url><loc>https://tarun-thakur-dev.vercel.app/cases/case02/</loc><priority>0.8</priority></url>
+  <url><loc>https://tarun-thakur-dev.vercel.app/cases/case03/</loc><priority>0.8</priority></url>
+  <url><loc>https://tarun-thakur-dev.vercel.app/cases/case04/</loc><priority>0.8</priority></url>
+  <url><loc>https://tarun-thakur-dev.vercel.app/cases/case05/</loc><priority>0.8</priority></url>
+  <url><loc>https://tarun-thakur-dev.vercel.app/projects/nexium/</loc><priority>0.8</priority></url>
+  <url><loc>https://tarun-thakur-dev.vercel.app/projects/3d-characters/</loc><priority>0.8</priority></url>
+  <url><loc>https://tarun-thakur-dev.vercel.app/projects/milo-and-moss/</loc><priority>0.8</priority></url>
+  <url><loc>https://tarun-thakur-dev.vercel.app/projects/musicverse/</loc><priority>0.8</priority></url>
+  <url><loc>https://tarun-thakur-dev.vercel.app/projects/spacematch/</loc><priority>0.8</priority></url>
+  <url><loc>https://tarun-thakur-dev.vercel.app/projects/waypost/</loc><priority>0.8</priority></url>
 </urlset>
