@@ -6,7 +6,7 @@ const SITE = {
   // Your email is never written into the HTML. It's put together only when someone clicks "Copy email".
   emailParts: ["tarun.thakur.tech", "gmail.com"],
   // Paste your Web3Forms access key here (https://web3forms.com). It is safe to keep in the page.
-  web3formsKey: "YOUR_WEB3FORMS_ACCESS_KEY",
+  web3formsKey: "c2f3aabb-5cba-4835-b23e-1edda8220bb8",
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/tarun-thakur-851604142/" },
   ],
