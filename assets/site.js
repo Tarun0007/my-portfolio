@@ -49,13 +49,15 @@ const socialIcon = (s) => (s.label === "LinkedIn" ? ICON.linkedin : s.label === 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cur = (href) => (href === here || (href === "/#work" && here.startsWith("/cases/")) || (href === "/#projects" && here.startsWith("/projects/")) ? ' aria-current="page"' : "");
 
-  // ---------- theme (light / dark) ----------
-  let theme = "light";
-  try {
-    const saved = localStorage.getItem("theme");
-    if (saved === "dark" || saved === "light") theme = saved;
-    else if (matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
-  } catch (e) {}
+  // ---------- theme (system default + manual toggle) ----------
+  const sysMQ = matchMedia("(prefers-color-scheme: dark)");
+  const getSavedTheme = () => {
+    try {
+      const s = localStorage.getItem("theme");
+      return s === "dark" || s === "light" ? s : null;
+    } catch (e) { return null; }
+  };
+  let theme = getSavedTheme() || (sysMQ.matches ? "dark" : "light");
   root.dataset.theme = theme;
 
   // ---------- header ----------
@@ -128,6 +130,12 @@ const socialIcon = (s) => (s.label === "LinkedIn" ? ICON.linkedin : s.label === 
     if (meta) meta.setAttribute("content", dark ? "#181311" : "#fcf9f4");
   };
   syncThemeUI();
+  sysMQ.addEventListener?.("change", (e) => {
+    if (getSavedTheme()) return;
+    theme = e.matches ? "dark" : "light";
+    root.dataset.theme = theme;
+    syncThemeUI();
+  });
   themeBtns.forEach((b) =>
     b.addEventListener("click", () => {
       theme = root.dataset.theme === "dark" ? "light" : "dark";
