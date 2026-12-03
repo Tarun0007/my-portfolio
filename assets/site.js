@@ -401,6 +401,9 @@ const socialIcon = (s) => (s.label === "LinkedIn" ? ICON.linkedin : s.label === 
     });
   }
 
+  // ---------- Disable right-click context menu ----------
+  document.addEventListener("contextmenu", (e) => e.preventDefault(), { capture: true });
+
   // ---------- Vercel Web Analytics ----------
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
