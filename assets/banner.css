@@ -126,6 +126,7 @@ body:not(.not-first):not(.drawer-open):not(.menu-open) .site-header .talk-link {
   will-change: transform;
 }
 
+.stage-poster,
 .stage-video {
   position: absolute;
   inset: 0;
@@ -137,6 +138,11 @@ body:not(.not-first):not(.drawer-open):not(.menu-open) .site-header .talk-link {
   transition: opacity 0.25s ease;
   pointer-events: none;
   user-select: none;
+}
+
+.stage-poster {
+  opacity: 1;
+  z-index: 0;
 }
 
 .stage-video[data-idle-video] {

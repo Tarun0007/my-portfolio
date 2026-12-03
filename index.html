@@ -24,9 +24,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css?v=50">
-<link rel="stylesheet" href="/assets/banner.css?v=14">
+<link rel="stylesheet" href="/assets/banner.css?v=15">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-<script src="/assets/banner.js?v=7" defer></script>
+  <script src="/assets/banner.js?v=9" defer></script>
 </head>
 <body class="locked stage-mode">
 
@@ -54,23 +54,31 @@
   <section class="slide room-slide active" data-label="Room" data-hash="room" aria-label="Tarun's studio">
     <div class="banner-stage" data-stage>
       <div class="stage-inner" data-stage-inner>
+        <img
+          class="stage-poster"
+          src="/assets/video/poster.jpg"
+          alt=""
+          fetchpriority="high"
+          width="1920"
+          height="1080"
+        >
         <video
           class="stage-video is-active"
           data-idle-video
-          src="/assets/video/idle.mp4"
-          autoplay
+          data-src="/assets/video/idle.mp4"
+          poster="/assets/video/poster.jpg"
           loop
           muted
           playsinline
-          preload="auto"
+          preload="none"
         ></video>
         <video
           class="stage-video"
           data-click-video
-          src="/assets/video/click.mp4"
+          data-src="/assets/video/click.mp4"
           muted
           playsinline
-          preload="auto"
+          preload="none"
         ></video>
         <div
           class="character-hotspot"

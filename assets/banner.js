@@ -56,23 +56,75 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  const idleSrc = idleVideo.dataset.src || idleVideo.getAttribute("src") || "/assets/video/idle.mp4";
+  const clickSrc = clickVideo.dataset.src || clickVideo.getAttribute("src") || "/assets/video/click.mp4";
+  let idleReady = false;
+  let clickCached = false;
+
+  function warmClickVideo() {
+    if (clickCached) return;
+    clickCached = true;
+    fetch(clickSrc)
+      .then((r) => (r.ok ? r.blob() : null))
+      .then((blob) => {
+        if (!blob) {
+          clickVideo.src = clickSrc;
+          return;
+        }
+        const url = URL.createObjectURL(blob);
+        if (!isAwake) {
+          clickVideo.src = url;
+          clickVideo.preload = "auto";
+          clickVideo.load();
+        }
+      })
+      .catch(() => {
+        clickVideo.src = clickSrc;
+        clickVideo.preload = "auto";
+      });
+  }
+
+  function loadIdleVideoBlob(onReady) {
+    fetch(idleSrc)
+      .then((r) => (r.ok ? r.blob() : null))
+      .then((blob) => {
+        idleVideo.src = blob ? URL.createObjectURL(blob) : idleSrc;
+        idleVideo.preload = "auto";
+        idleVideo.load();
+        const done = () => {
+          if (idleReady) return;
+          idleReady = true;
+          idleVideo.play().catch(() => {});
+          warmClickVideo();
+          if (onReady) onReady();
+        };
+        if (idleVideo.readyState >= 2) done();
+        else idleVideo.addEventListener("loadeddata", done, { once: true });
+      })
+      .catch(() => {
+        idleVideo.src = idleSrc;
+        idleVideo.preload = "auto";
+        idleVideo.play().catch(() => {});
+        warmClickVideo();
+        if (onReady) onReady();
+      });
+  }
+
   if (location.hash) {
     if (loadingEl) loadingEl.style.display = "none";
     markEntered();
+    loadIdleVideoBlob();
   } else {
-    const scheduleHideLoading = () => {
+    const scheduleHideLoading = (delay = 900) => {
       if (loaderTimer || loadingEl?.dataset.hidden === "true") return;
-      loaderTimer = setTimeout(() => hideLoading(false), 4500);
+      loaderTimer = setTimeout(() => hideLoading(false), delay);
     };
 
-    if (idleVideo.readyState >= 2) {
-      scheduleHideLoading();
-    } else {
-      idleVideo.addEventListener("loadeddata", scheduleHideLoading, { once: true });
-      setTimeout(scheduleHideLoading, 3200);
-    }
+    loadIdleVideoBlob(() => scheduleHideLoading(900));
 
-    loadingEl?.addEventListener("click", () => hideLoading(true));
+    loadingEl?.addEventListener("click", () => {
+      hideLoading(true);
+    });
     loadingEl?.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
@@ -80,9 +132,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-
-  // Ensure idle video plays cleanly
-  idleVideo.play().catch(() => {});
 
   // Slide-in profile drawer with GSAP elastic timeline
   function openDrawer() {
@@ -133,8 +182,13 @@ document.addEventListener("DOMContentLoaded", () => {
     hotspot.setAttribute("tabindex", "-1");
 
     // Crossfade smoothly from idle video to click reaction video once playback starts
+    if (!clickVideo.getAttribute("src")) clickVideo.src = clickSrc;
     clickVideo.currentTime = 0;
+    const drawerFallback = setTimeout(() => {
+      if (isAwake && !drawerOpened) openDrawer();
+    }, 2000);
     const onPlaying = () => {
+      clearTimeout(drawerFallback);
       clickVideo.classList.add("is-active");
       setTimeout(() => {
         if (isAwake) {
@@ -145,6 +199,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     clickVideo.addEventListener("playing", onPlaying, { once: true });
     clickVideo.play().catch(() => {
+      clearTimeout(drawerFallback);
       openDrawer();
     });
   }

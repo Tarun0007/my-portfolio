@@ -340,7 +340,7 @@ const socialIcon = (s) => (s.label === "LinkedIn" ? ICON.linkedin : s.label === 
                 <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l7.5 7.5L37 19"/></svg>
               </div>
               <h3>${safeName ? `Thanks, ${safeName}!` : "Thanks for reaching out!"}</h3>
-              <p>Your message is on its way to my inbox. I usually reply within 1–2 business days.</p>
+              <p>Your message is on its way to my inbox. I'll get back to you soon.</p>
               <button type="button" class="btn ghost thanks-again">Send another message</button>`;
             card.classList.add("is-sent");
             thanks.querySelector(".thanks-again")?.addEventListener("click", () => {
