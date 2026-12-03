@@ -309,14 +309,52 @@ const socialIcon = (s) => (s.label === "LinkedIn" ? ICON.linkedin : s.label === 
         status.innerHTML = `Direct form isn't wired yet — <a href="mailto:${email}?subject=${subject}&body=${bodyTxt}" style="color:var(--accent);font-weight:600;text-decoration:underline">open in your email app →</a> or use Copy email.`;
         return;
       }
-      const label = submit.innerHTML; submit.disabled = true; submit.innerHTML = "Sending…"; status.className = "form-status"; status.textContent = "";
+      const card = form.closest(".form-card");
+      const label = submit.innerHTML;
+      submit.disabled = true;
+      submit.innerHTML = '<span class="btn-spin" aria-hidden="true"></span>Sending…';
+      status.className = "form-status";
+      status.textContent = "";
       try {
         const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({ access_key: SITE.web3formsKey, subject: `Portfolio: ${data.topic || "New message"} from ${data.name}`, from_name: "Portfolio contact form", ...data }),
         });
         const json = await res.json();
-        if (json.success) { form.reset(); status.className = "form-status ok"; status.textContent = "Thanks! Your message is on its way. I'll reply soon."; }
+        if (json.success) {
+          const firstName = String(data.name || "").trim().split(/\s+/)[0];
+          const safeName = firstName.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+          form.reset();
+          if (card) {
+            let thanks = card.querySelector(".form-thanks");
+            if (!thanks) {
+              thanks = document.createElement("div");
+              thanks.className = "form-thanks";
+              thanks.setAttribute("role", "status");
+              thanks.setAttribute("aria-live", "polite");
+              card.append(thanks);
+            }
+            thanks.innerHTML = `
+              <div class="thanks-badge" aria-hidden="true">
+                <span class="thanks-burst"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l7.5 7.5L37 19"/></svg>
+              </div>
+              <h3>${safeName ? `Thanks, ${safeName}!` : "Thanks for reaching out!"}</h3>
+              <p>Your message is on its way to my inbox. I usually reply within 1–2 business days.</p>
+              <button type="button" class="btn ghost thanks-again">Send another message</button>`;
+            card.classList.add("is-sent");
+            thanks.querySelector(".thanks-again")?.addEventListener("click", () => {
+              card.classList.remove("is-sent");
+              status.className = "form-status";
+              status.textContent = "";
+              form.querySelector("input[name='name']")?.focus();
+            });
+          } else {
+            status.className = "form-status ok";
+            status.textContent = "Thanks! Your message is on its way. I'll reply soon.";
+          }
+          showToast("Message sent! Thanks for reaching out.");
+        }
         else throw new Error(json.message || "Something went wrong");
       } catch (err) {
         status.className = "form-status err"; status.textContent = "Sorry, that didn't send. Please try again, or use Copy email.";

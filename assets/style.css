@@ -3735,3 +3735,155 @@ body.lb-open {
     right: calc(50% - 3.25rem);
   }
 }
+
+/* =========================================================
+   28. Contact Form Sending Spinner & Animated Thanks State
+   ========================================================= */
+.btn-spin {
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  display: inline-block;
+  animation: thanks-spin 0.7s linear infinite;
+}
+
+@keyframes thanks-spin {
+  to { transform: rotate(360deg); }
+}
+
+.form-card.is-sent > h2,
+.form-card.is-sent > p,
+.form-card.is-sent > form {
+  display: none;
+}
+
+.form-thanks {
+  display: none;
+  text-align: center;
+  padding: 2rem 1rem 1.5rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.form-card.is-sent .form-thanks {
+  display: flex;
+  animation: thanks-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes thanks-fade-up {
+  from { opacity: 0; transform: translateY(0.875rem) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.thanks-badge {
+  position: relative;
+  width: 4.5rem;
+  height: 4.5rem;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.375rem;
+}
+
+.thanks-badge svg {
+  width: 4.5rem;
+  height: 4.5rem;
+  overflow: visible;
+  animation: thanks-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.thanks-badge circle {
+  fill: rgba(184, 81, 47, 0.12);
+  stroke: #b8512f;
+  stroke-width: 2.5;
+  stroke-dasharray: 150;
+  stroke-dashoffset: 150;
+  animation: thanks-draw 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+}
+
+.thanks-badge path {
+  fill: none;
+  stroke: #b8512f;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 42;
+  stroke-dashoffset: 42;
+  animation: thanks-draw 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+
+@keyframes thanks-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes thanks-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.thanks-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.thanks-burst i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: #b8512f;
+  opacity: 0;
+  animation: thanks-burst 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+}
+
+.thanks-burst i:nth-child(even) { background: #6b8f71; width: 0.34rem; height: 0.34rem; }
+.thanks-burst i:nth-child(1) { --tx: -2.6rem; --ty: -2.2rem; }
+.thanks-burst i:nth-child(2) { --tx: 2.6rem; --ty: -2.1rem; }
+.thanks-burst i:nth-child(3) { --tx: 3.1rem; --ty: 0.4rem; }
+.thanks-burst i:nth-child(4) { --tx: -3.1rem; --ty: 0.5rem; }
+.thanks-burst i:nth-child(5) { --tx: -2.1rem; --ty: 2.5rem; }
+.thanks-burst i:nth-child(6) { --tx: 2.2rem; --ty: 2.4rem; }
+.thanks-burst i:nth-child(7) { --tx: 0rem; --ty: -3.2rem; }
+.thanks-burst i:nth-child(8) { --tx: 0rem; --ty: 3.1rem; }
+
+@keyframes thanks-burst {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1); }
+}
+
+.form-thanks h3 {
+  font-family: var(--display);
+  font-size: 1.75rem;
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 0;
+}
+
+.form-thanks p {
+  color: var(--ink-2);
+  font-size: 0.98rem;
+  max-width: 34ch;
+  margin: 0;
+}
+
+.form-thanks .thanks-again {
+  margin-top: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-spin,
+  .form-card.is-sent .form-thanks,
+  .thanks-badge svg,
+  .thanks-badge circle,
+  .thanks-badge path,
+  .thanks-burst i {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
